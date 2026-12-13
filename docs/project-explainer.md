@@ -5,7 +5,7 @@ A living document. It describes what the model is for, what it uses, how it work
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-13 | First draft: goal, data sources, early design decisions. |
-| 0.2 | 2026-12-13 | Added section 7: future work (private find logger). |
+| 0.2 | 2026-12-13 | Added section 7: future work (private find logger, privacy stance). |
 
 Related docs:
 - [decision-checklist.md](decision-checklist.md): decisions and tasks still open.
@@ -76,4 +76,10 @@ Full entries are in [decision-log.md](decision-log.md). Summary:
 - Optional link to iNaturalist to get help with identification, without publishing the location.
 - Useful on its own, with no model attached: keeping track of spots and the time windows when they produce. So it can be built alongside the model rather than after it.
 
-**Open question: logged finds as training data.** Finds logged with this tool, including searches that turned up nothing, would be true presence/absence data from known search effort. That could later supplement or validate the model and partly sidestep iNaturalist's observer bias (D-002). If this is pursued, location privacy has to be designed in from the start (storage, access, and what any trained model or map could reveal about exact spots).
+**Logged finds as training data.** Finds logged with this tool, including searches that turned up nothing, would be true presence/absence data from known search effort. That could supplement or validate the model and partly sidestep iNaturalist's observer bias (D-002).
+
+**Privacy stance (Cassi, 2026-12-13):** find locations are never made public, but logged data may be used to train the model. Privacy is designed in from the start.
+
+**Open question: keeping predictions from leaking spots.** A model trained on private finds could reveal them through its output (e.g. a sharp hot spot exactly on a logged patch). Options to weigh:
+- Coarsen the public output resolution so no single spot stands out.
+- Use private data only in a personal model whose maps only the owner sees; the public model uses public data only.

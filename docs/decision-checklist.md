@@ -73,4 +73,5 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 ## Future work
 
 - [ ] **Private find logger.** Scope a private-by-default app for logging finds (GPS, date, species, photos, optional iNaturalist ID link, notes). Can run in parallel with the model. See explainer section 7.
-- [ ] **Logged finds as training data?** Decide whether logged finds and empty searches become presence/absence data for the model, and how location privacy is protected if so.
+- [x] **Logged finds as training data.** Yes in principle (Cassi, 2026-12-13): locations never public, but logged finds and empty searches may train the model.
+- [ ] **Stop predictions leaking private spots.** E.g. coarsen output resolution, or use private data only in a personal model. See explainer section 7.
