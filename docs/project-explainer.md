@@ -1,0 +1,68 @@
+# iForager project explainer
+
+A living document. It describes what the model is for, what it uses, how it works, and why it is built the way it is. Update it whenever a decision is made, and bump the version.
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1 | 2026-12-13 | First draft: goal, data sources, early design decisions. |
+
+Related docs:
+- [decision-checklist.md](decision-checklist.md): decisions and tasks still open.
+- [decision-log.md](decision-log.md): one entry per decision, with alternatives, rationale and evidence.
+
+---
+
+## 1. Goal
+
+Predict the probability that a foragable species occurs at a site, so that new, unvisited foraging spots can be identified.
+
+- **First target:** morels (*Morchella* spp.) in one region. Region: **TBD**.
+- **Later targets:** chanterelles, black trumpets, ramps, berries.
+- **Output:** a probability (or relative suitability) surface over the region, shown as a map. Format: **TBD**.
+
+A note on what the output means: with presence-only data the model estimates *relative* likelihood of occurrence, not a true probability of finding the species on a given visit. Section 5 explains why.
+
+## 2. Origin
+
+The idea started as a bootcamp project ("FungAI"): k-means clustering on the relative abundance of co-occurring species near each site, then labeling each cluster by its majority species. iForager keeps the core intuition (the community of species around a site says something about its habitat) and reframes the method. See decision D-001.
+
+## 3. Data sources
+
+| Data | Source | Access | What we use it for |
+|---|---|---|---|
+| Species occurrences | iNaturalist, GBIF | GBIF occurrence download API (bulk, citable DOI) or iNaturalist API (small or recent pulls). iNat research-grade records also flow into GBIF, so expect duplicates. | Target species presences; background points; co-occurring species features |
+| Soil | USDA NRCS SSURGO / gSSURGO | Soil Data Access (SQL web service) or gSSURGO gridded downloads. Web Soil Survey is the interactive front end, not the pipeline route. | Soil properties (e.g. pH, drainage class, texture, organic matter). Exact set **TBD** |
+| Terrain | USGS 3DEP DEM | 3DEP downloads or The National Map services | Elevation, slope, aspect (and derived features **TBD**) |
+| Climate | PRISM or Daymet gridded daily data | PRISM or Daymet web services / bulk downloads. Choice **TBD** | Temperature and precipitation, including windows before each observation |
+| Climate (fallback) | NOAA NCEI Climate Data Online station data | CDO API | Only if gridded data falls short |
+
+Versions, extents and resolutions of each source are **TBD**, and get recorded here once a region is chosen.
+
+## 4. How it works (planned)
+
+1. **Collect occurrences** for the target species and for a reference group of related taxa in the region.
+2. **QC occurrences** (quality grade, coordinate uncertainty, duplicates, dates, taxonomy). Rules **TBD**.
+3. **Pick background points** from the reference group (target-group background; see D-002).
+4. **Define the sampling unit** (grid cell or radius buffer around a point). **TBD**.
+5. **Build features** for each unit: soil, terrain, climate, and co-occurring species within a radius.
+6. **Split data spatially** so that train and test sites are not neighbors (see D-004).
+7. **Train and compare models**, starting with a simple baseline. Candidates **TBD**.
+8. **Evaluate** with metrics suited to presence-background data. Metrics **TBD**.
+9. **Predict** over the region and produce a map.
+
+## 5. Decisions so far
+
+Full entries are in [decision-log.md](decision-log.md). Summary:
+
+- **D-001: supervised probabilistic classifier instead of k-means.** We know which sites have the target species, so we have labels. Clustering ignores those labels and then guesses them back from majority votes. A supervised classifier learns directly from them and gives a score per site that can be evaluated.
+- **D-002: target-group background as pseudo-absences.** iNaturalist is presence-only (nobody records "no morels here") and observer-biased (records pile up near roads, trails and cities). Drawing background points from observations of similar taxa (e.g. other fungi) gives background with the same observer bias as the presences, so the model learns habitat rather than where people go. Exact target group **TBD**.
+- **D-003: start narrow.** One species, one region, end to end, before expanding to other species or regions.
+- **D-004: spatial cross-validation is a priority.** Nearby sites share habitat and observers, so a random split lets the model "see" the test set during training and overstates performance. Exact method **TBD**.
+
+## 6. Known risks and limitations
+
+- **Observer bias:** sampling effort is uneven. D-002 reduces it but does not remove it.
+- **Spatial autocorrelation and leakage:** handled by D-004 once designed.
+- **Co-occurrence features may leak observer behavior:** a site with many records of other species is also a site people visit often. Needs a check once features exist.
+- **Presence-only output is relative:** scores rank sites; they are not calibrated probabilities of finding morels on a visit.
+- **Taxonomy:** *Morchella* species are hard to tell apart, so modeling at genus level is likely. **TBD**.

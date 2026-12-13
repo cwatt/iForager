@@ -1,0 +1,71 @@
+# Decision checklist
+
+Open decisions and tasks. When a decision is made, tick it, add an entry to [decision-log.md](decision-log.md), and update [project-explainer.md](project-explainer.md).
+
+## Scope
+
+- [ ] **Study region.** Size matters: big enough for a few hundred clean presences, small enough to pull covariates quickly.
+- [ ] **Target taxon level.** *Morchella* genus vs. individual species (field ID to species is unreliable).
+- [ ] **Date range** of occurrences to include.
+
+## Sampling unit and features
+
+- [ ] **Sampling unit.** A fixed grid (each cell is one row; simple and maps directly to output) vs. a radius buffer around each point (closer to how a forager thinks about a spot, but buffers overlap).
+- [ ] **Grid cell size or buffer radius.** Trade-off between matching covariate resolution and having enough records per unit.
+- [ ] **Co-occurrence radius.** Distance used to count the species around a site, and whether to use counts, relative abundance or presence/absence.
+- [ ] **Co-occurrence bias check.** Confirm these features capture habitat, not just how heavily a place is visited (e.g. normalize by total observation count).
+- [ ] **Feature list** for soil, terrain and climate.
+
+## Spatial leakage
+
+*Data leakage* is when information about the test set gets into training, so the evaluation score is better than real-world performance. In spatial data this happens when train and test points sit close together: they share soil, climate, neighboring species and even the same observers, so the model is graded on near-copies of what it trained on. Overlapping buffers make this worse, because one patch of ground can feed features into both a training row and a test row.
+
+- [ ] **Spatial CV scheme.** Options include spatial block CV (split the region into blocks, hold whole blocks out), buffered leave-one-out, or environmental clustering.
+- [ ] **Block size.** Ideally at least the distance over which residuals stay correlated (estimate from a variogram or similar).
+- [ ] **Buffer exclusion.** Drop training points within some distance of test points so buffers cannot overlap across the split.
+- [ ] **Feature leakage check.** Make sure no feature is computed using the target's own presence (e.g. co-occurrence counts that include the morel record itself).
+
+## Occurrence data QC
+
+- [ ] Quality grade (e.g. iNaturalist research grade only?).
+- [ ] Maximum coordinate uncertainty; handling of obscured or missing uncertainty.
+- [ ] Duplicate removal, including iNat records that also appear in GBIF.
+- [ ] Date range and missing dates.
+- [ ] Taxonomy: synonyms and name changes, mapped to one backbone (e.g. GBIF backbone).
+- [ ] Spatial thinning (one record per cell or per distance) to reduce clustering.
+
+## Background points
+
+- [ ] **Target group.** Which taxa count (all fungi? macrofungi only? spring-fruiting fungi?).
+- [ ] **Number of background points** and ratio to presences.
+- [ ] **Exclusions.** Whether background points can fall in cells with a presence.
+
+## Covariate processing
+
+- [ ] Choose PRISM vs. Daymet.
+- [ ] Common resolution, projection (CRS) and extent; resampling method per layer.
+- [ ] Missing data and edge handling (e.g. SSURGO gaps, water, urban areas).
+- [ ] Correlated features: check collinearity and decide what to drop or combine.
+- [ ] **Temporal alignment of climate.** Static climate normals vs. conditions before each observation (e.g. rain in the prior 2 to 4 weeks, soil temperature at fruiting). Background points need dates too if we use windows.
+
+## Modeling
+
+- [ ] **Candidate models to compare.** For example: logistic regression (baseline, interpretable), random forest or gradient boosting (non-linear, interactions), MaxEnt (standard for presence-background data).
+- [ ] Class weighting or background weighting.
+- [ ] Hyperparameter tuning inside the spatial CV, not outside it.
+
+## Evaluation
+
+- [ ] **Metrics.** AUC is the default but is limited with presence-background data: background is not true absence, so AUC measures presence vs. background, not presence vs. absence. Consider alongside it the Boyce index, precision at top-k sites, and calibration.
+- [ ] **Calibration.** Decide whether outputs are reported as relative scores or calibrated probabilities.
+- [ ] **Ground truth.** Optional field check of predicted hot spots.
+
+## Output
+
+- [ ] **Map format.** For example a GeoTIFF raster, an interactive web map, or a ranked list of sites.
+- [ ] **Uncertainty.** How to show it on the map.
+
+## Setup tasks
+
+- [ ] Repo structure, environment (polars, vega-altair, geospatial libraries), and data folder conventions.
+- [ ] GBIF account for the download API.

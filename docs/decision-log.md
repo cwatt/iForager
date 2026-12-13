@@ -1,0 +1,47 @@
+# Decision log
+
+One entry per decision. Each records the decision, the alternatives considered, the rationale, and the evidence. Newest entries go at the bottom. Entries are not edited after the fact; a reversed decision gets a new entry that points back.
+
+Status values: **proposed** (recommended, not yet confirmed by Cassi), **accepted**, **superseded**.
+
+---
+
+## D-001: Supervised probabilistic classifier instead of k-means clustering
+
+- **Date:** 2026-12-13
+- **Status:** accepted
+- **Decision:** Frame the task as supervised classification (species distribution modeling): predict a score for "target species present" from site features.
+- **Alternatives:**
+  - k-means on co-occurrence relative abundance, then label each cluster by its majority species (original bootcamp approach).
+  - Unsupervised clustering as an exploratory step only, alongside a supervised model.
+- **Rationale:** We already know where the target species was observed, so we have labels. k-means throws them away, finds groups by similarity alone, and then guesses labels back by majority vote, so clusters need not line up with where morels grow. A supervised model learns the link between features and presence directly, gives a per-site score, and can be evaluated with held-out data.
+- **Evidence:** Standard practice in species distribution modeling. Validate once a baseline exists.
+
+## D-002: Target-group background points as pseudo-absences
+
+- **Date:** 2026-12-13
+- **Status:** proposed (Cassi is reading up)
+- **Decision:** Use observations of related taxa (the "target group") as background points, rather than random points across the region.
+- **Alternatives:**
+  - Random background points across the region.
+  - Random background with a bias layer (e.g. distance to roads) as a covariate or weight.
+- **Rationale:** iNaturalist has no absences and is biased toward accessible places. Random background compares "places people go" with "everywhere", so the model partly learns access. Target-group background shares the same observer bias as the presences, so the difference between them is more likely to be habitat.
+- **Evidence:** Phillips et al. (2009), *Ecological Applications*, on sample selection bias and target-group background. To revisit with this project's data.
+
+## D-003: Start narrow
+
+- **Date:** 2026-12-13
+- **Status:** accepted
+- **Decision:** One species (morels), one region, end to end, before adding species or regions.
+- **Alternatives:** Model several species at once; start with a large region.
+- **Rationale:** Gets a working pipeline and an honest baseline fast, and makes errors easier to trace.
+- **Evidence:** Project instructions.
+
+## D-004: Prioritize spatial cross-validation
+
+- **Date:** 2026-12-13
+- **Status:** accepted (method TBD)
+- **Decision:** Evaluate with spatially separated train and test sets, not random splits.
+- **Alternatives:** Random k-fold CV.
+- **Rationale:** Nearby sites are similar (spatial autocorrelation). Random splits put near-copies of test points in training and inflate scores.
+- **Evidence:** Roberts et al. (2017), *Ecography*, on cross-validation for structured data. Exact scheme is open in the checklist.
