@@ -5,7 +5,7 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 ## Scope
 
 - [ ] **Study region.** Size matters: big enough for a few hundred clean presences, small enough to pull covariates quickly. Decided (D-006): screen candidate states for data, then model one EPA Level III ecoregion. Still open: which one.
-- [ ] **Target taxon level.** *Morchella* genus vs. individual species (field ID to species is unreliable).
+- [ ] **Target taxon level.** *Laetiporus* genus (leaning, D-005) vs. individual species (iNat ID below genus is uneven).
 - [ ] **Date range** of occurrences to include.
 
 ## Sampling unit and features
