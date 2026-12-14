@@ -4,7 +4,7 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 
 ## Scope
 
-- [ ] **Study region.** Size matters: big enough for a few hundred clean presences, small enough to pull covariates quickly.
+- [ ] **Study region.** Size matters: big enough for a few hundred clean presences, small enough to pull covariates quickly. Plan: screen candidate states for data, then choose the modeling extent (one state, an EPA Level III ecoregion, or a state split by ecoregion).
 - [ ] **Target taxon level.** *Morchella* genus vs. individual species (field ID to species is unreliable).
 - [ ] **Date range** of occurrences to include.
 
@@ -36,7 +36,7 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 
 ## Background points
 
-- [ ] **Target group.** Which taxa count (all fungi? macrofungi only? spring-fruiting fungi?).
+- [ ] **Target group.** Which taxa count (all fungi? macrofungi only?), limited to the target's observation season, which is set per region from the data.
 - [ ] **Number of background points** and ratio to presences.
 - [ ] **Exclusions.** Whether background points can fall in cells with a presence.
 

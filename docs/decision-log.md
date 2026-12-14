@@ -31,7 +31,7 @@ Status values: **proposed** (recommended, not yet confirmed by Cassi), **accepte
 ## D-003: Start narrow
 
 - **Date:** 2026-12-13
-- **Status:** accepted
+- **Status:** accepted (the choice of morels as the first species is superseded by D-005; "start narrow" still holds)
 - **Decision:** One species (morels), one region, end to end, before adding species or regions.
 - **Alternatives:** Model several species at once; start with a large region.
 - **Rationale:** Gets a working pipeline and an honest baseline fast, and makes errors easier to trace.
@@ -45,3 +45,20 @@ Status values: **proposed** (recommended, not yet confirmed by Cassi), **accepte
 - **Alternatives:** Random k-fold CV.
 - **Rationale:** Nearby sites are similar (spatial autocorrelation). Random splits put near-copies of test points in training and inflate scores.
 - **Evidence:** Roberts et al. (2017), *Ecography*, on cross-validation for structured data. Exact scheme is open in the checklist.
+
+## D-005: Chicken of the woods as the first target species
+
+- **Date:** 2026-12-13
+- **Status:** accepted
+- **Decision:** Start with chicken of the woods (*Laetiporus* spp.) instead of morels. Likely modeled at genus level, because the eastern US has more than one species (*L. sulphureus*, *L. cincinnatus*) and iNat IDs below genus are uneven.
+- **Alternatives:**
+  - Morels (*Morchella* spp.), the original first target (D-003).
+  - Pull occurrence data for several candidate species first, then pick the one with the best data.
+- **Rationale:**
+  - Morel hunters are secretive, so many morel records are likely obscured or never posted. A proof of concept needs enough usable records.
+  - Chicken of the woods is bright orange and easy to spot, so casual observers log it, which should mean more records and less detection bias.
+  - It fruits summer through fall, the same season as most iNat fungi records. That makes "fungi observed in the same season" a much better match for its observer effort as a target group (D-002) than it is for spring morels.
+- **Known risks:**
+  - It grows on host trees (often oaks), so the model may mostly learn a host-tree map.
+  - Many records come from parks and street trees, which forest-only tree data (USFS/FIA) does not cover.
+- **Evidence:** Reasoning only so far. Confirm in the data screen (record counts, share research grade, share obscured, positional accuracy and season window by state). Morels remain a later target.
