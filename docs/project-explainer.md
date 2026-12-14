@@ -5,7 +5,8 @@ A living document. It describes what the model is for, what it uses, how it work
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-13 | First draft: goal, data sources, early design decisions. |
-| 0.2 | 2026-12-13 | Added section 7: future work (private find logger, privacy stance). |
+| 0.2 | 2026-12-13 | First target changed from morels to chicken of the woods (D-005); model extent is one EPA Level III ecoregion (D-006); target-group background accepted (D-002). |
+| 0.3 | 2026-12-14 | Added section 7: future work (private find logger, privacy stance). |
 
 Related docs:
 - [decision-checklist.md](decision-checklist.md): decisions and tasks still open.
@@ -17,8 +18,8 @@ Related docs:
 
 Predict the probability that a foragable species occurs at a site, so that new, unvisited foraging spots can be identified.
 
-- **First target:** morels (*Morchella* spp.) in one region. Region: **TBD**.
-- **Later targets:** chanterelles, black trumpets, ramps, berries.
+- **First target:** chicken of the woods (*Laetiporus* spp.) in one region (D-005). Region: one EPA Level III ecoregion (D-006), chosen after a state-by-state data screen.
+- **Later targets:** morels, chanterelles, black trumpets, ramps, berries.
 - **Output:** a probability (or relative suitability) surface over the region, shown as a map. Format: **TBD**.
 
 A note on what the output means: with presence-only data the model estimates *relative* likelihood of occurrence, not a true probability of finding the species on a given visit. Section 5 explains why.
@@ -56,7 +57,7 @@ Versions, extents and resolutions of each source are **TBD**, and get recorded h
 Full entries are in [decision-log.md](decision-log.md). Summary:
 
 - **D-001: supervised probabilistic classifier instead of k-means.** We know which sites have the target species, so we have labels. Clustering ignores those labels and then guesses them back from majority votes. A supervised classifier learns directly from them and gives a score per site that can be evaluated.
-- **D-002: target-group background as pseudo-absences.** iNaturalist is presence-only (nobody records "no morels here") and observer-biased (records pile up near roads, trails and cities). Drawing background points from observations of similar taxa (e.g. other fungi) gives background with the same observer bias as the presences, so the model learns habitat rather than where people go. Exact target group **TBD**.
+- **D-002: target-group background as pseudo-absences.** iNaturalist is presence-only (nobody records "no chicken of the woods here") and observer-biased (records pile up near roads, trails and cities). Drawing background points from observations of similar taxa (e.g. other fungi) gives background with the same observer bias as the presences, so the model learns habitat rather than where people go. **Accepted.** Starting group: fungi observed in the target's season in the same region; exact group **TBD** after the data screen. A random-background model is fit alongside as a check.
 - **D-003: start narrow.** One species, one region, end to end, before expanding to other species or regions.
 - **D-004: spatial cross-validation is a priority.** Nearby sites share habitat and observers, so a random split lets the model "see" the test set during training and overstates performance. Exact method **TBD**.
 
