@@ -79,3 +79,38 @@ Status values: **proposed** (recommended, not yet confirmed by Cassi), **accepte
   - A state split by ecoregion.
 - **Rationale:** The extent defines the "available environment" that the background is compared against. Ecoregion boundaries follow climate, geology, soils and vegetation, while state lines are arbitrary. Ecoregion data is free and well documented. Inside one Level III ecoregion, the ecoregion label is the same everywhere, so it sets the extent and is not a feature. The nested Level IV ecoregions are a candidate for spatial CV blocks (D-004).
 - **Evidence:** EPA Level III and IV ecoregions of the continental US: https://www.epa.gov/eco-research/level-iii-and-iv-ecoregions-continental-united-states. The data screen will show which ecoregion has enough clean records.
+
+## D-007: PRISM is the climate source, not WorldClim
+
+- **Date:** 2026-12-13
+- **Status:** accepted
+- **Decision:** Use PRISM for all climate features. Compute any bioclim-style variables (e.g. temperature of the wettest quarter) from PRISM monthly data instead of downloading WorldClim's pre-built set. Daymet is not adopted for now, because PRISM's free daily 800 m data should also cover the pre-observation weather windows. Revisit Daymet only if PRISM falls short.
+- **Alternatives:**
+  - WorldClim 2.1 (global, about 1 km, 1970–2000 normals, 19 bioclim variables ready-made). This is what Barber et al. (2022) used.
+  - PRISM as the main source, with WorldClim as a sensitivity check.
+- **Rationale:**
+  - Resolution and method: PRISM is 800 m and adjusts its interpolation for elevation, slope and aspect. Inside a single ecoregion (D-006) the climate gradients are small, so local detail matters more than global coverage.
+  - Time window: PRISM normals cover 1991–2020, and PRISM also has monthly and daily time series. WorldClim's 1970–2000 window doesn't line up with iNat records, most of which are from after 2015.
+  - License: WorldClim allows non-commercial use only and no redistribution, which could block the future find-logger app. PRISM's 800 m data has been free since March 2025.
+  - Nothing is lost by skipping WorldClim: the bioclim variables are simple summaries of monthly temperature and precipitation.
+- **Evidence:** WorldClim terms of use (https://worldclim.org/about.html). PRISM 800 m public release notice, 27 March 2025 (https://prism.oregonstate.edu/notices/notice_20250327.php). Barber et al. (2022), *Diversity and Distributions* 28:128–141, https://doi.org/10.1111/ddi.13442.
+
+## D-008: Add NLCD land cover as a habitat feature
+
+- **Date:** 2026-12-13
+- **Status:** accepted (buffer radius TBD)
+- **Decision:** Add USGS Annual NLCD land cover (30 m, lower 48 states, every year from 1985 to 2025, public domain) as a feature. Encode it as the share of each land-cover class within a buffer around each site (starting point: 250 m), using the NLCD year that matches the observation year.
+- **Alternatives:**
+  - Use the class of the single 30 m pixel under the point.
+  - Skip land cover for now and rely on USFS/FIA tree rasters.
+- **Rationale:**
+  - *Laetiporus* decays wood, so the deciduous, evergreen and mixed forest classes should carry real signal.
+  - NLCD covers non-forest land, which the forest-only FIA rasters miss (a known risk in D-005). Many chicken of the woods records are on urban and street trees, and the developed classes capture those settings.
+  - Buffered shares instead of a single pixel: iNat coordinates are often off by hundreds of metres, so the one 30 m pixel under a point is mostly noise. A buffer matches the precision of the data.
+  - The product is annual, so each record can be matched to the land cover of its own year.
+- **Known risks:** The developed classes also track observer effort. Target-group background (D-002) should cancel most of this, because the background points are also concentrated near people. Check with an ablation: compare the model with and without NLCD under spatial CV, and see whether NLCD's contribution comes mostly from the developed classes.
+- **Evidence:** Annual NLCD Collection 1.2 (https://www.usgs.gov/centers/eros/news/annual-nlcd-collection-12-now-available). Barber et al. (2022) used the UK equivalent, the Land Cover Map 2000.
+
+## Note: lessons from Barber et al. (2022) for D-002
+
+Not a decision. Barber et al. (2022) found that target-group background beat the other bias corrections they tested for 58 hoverfly species in Great Britain. It also overcompensated in poorly sampled areas, inflating suitability there. Their records came from a structured recording scheme with known effort, which is cleaner than iNat, so expect a smaller benefit here. Check the maps for inflated suitability in rural, little-visited parts of the ecoregion. The paper also tested bias covariates (human population density from GPWv4, and travel time to cities). That remains an alternative in D-002 and a candidate ablation.
