@@ -7,6 +7,7 @@ A living document. It describes what the model is for, what it uses, how it work
 | 0.1 | 2026-12-13 | First draft: goal, data sources, early design decisions. |
 | 0.2 | 2026-12-13 | First target changed from morels to chicken of the woods (D-005); model extent is one EPA Level III ecoregion (D-006); target-group background accepted (D-002). |
 | 0.3 | 2026-12-14 | Added section 7: future work (private find logger, privacy stance). |
+| 0.4 | 2026-12-14 | Climate source is PRISM (D-007). NLCD land cover added (D-008). |
 
 Related docs:
 - [decision-checklist.md](decision-checklist.md): decisions and tasks still open.
@@ -35,7 +36,8 @@ The idea started as a bootcamp project ("FungAI"): k-means clustering on the rel
 | Species occurrences | iNaturalist, GBIF | GBIF occurrence download API (bulk, citable DOI) or iNaturalist API (small or recent pulls). iNat research-grade records also flow into GBIF, so expect duplicates. | Target species presences; background points; co-occurring species features |
 | Soil | USDA NRCS SSURGO / gSSURGO | Soil Data Access (SQL web service) or gSSURGO gridded downloads. Web Soil Survey is the interactive front end, not the pipeline route. | Soil properties (e.g. pH, drainage class, texture, organic matter). Exact set **TBD** |
 | Terrain | USGS 3DEP DEM | 3DEP downloads or The National Map services | Elevation, slope, aspect (and derived features **TBD**) |
-| Climate | PRISM or Daymet gridded daily data | PRISM or Daymet web services / bulk downloads. Choice **TBD** | Temperature and precipitation, including windows before each observation |
+| Climate | PRISM, 800 m (D-007) | PRISM FTP / web service (Cloud Optimized GeoTIFFs) | 1991–2020 normals and bioclim-style summaries computed from them; daily data for windows before each observation |
+| Land cover | USGS Annual NLCD, 30 m, 1985–2025 (D-008) | USGS EROS / MRLC bulk download | Share of each land-cover class within a buffer, matched to the observation year |
 | Climate (fallback) | NOAA NCEI Climate Data Online station data | CDO API | Only if gridded data falls short |
 
 Versions, extents and resolutions of each source are **TBD**, and get recorded here once a region is chosen.

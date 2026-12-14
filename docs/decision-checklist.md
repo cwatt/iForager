@@ -44,7 +44,10 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 
 ## Covariate processing
 
-- [ ] Choose PRISM vs. Daymet.
+- [x] Choose the climate source: PRISM (D-007). WorldClim was rejected, and Daymet is held in reserve.
+- [x] Add land cover: Annual NLCD, as buffered class shares matched to the observation year (D-008).
+- [ ] NLCD buffer radius (starting point: 250 m), tied to the coordinate-uncertainty cutoff.
+- [ ] **NLCD ablation.** Compare the model with and without NLCD to check that the developed classes aren't standing in for observer effort.
 - [ ] Common resolution, projection (CRS) and extent; resampling method per layer.
 - [ ] Missing data and edge handling (e.g. SSURGO gaps, water, urban areas).
 - [ ] Correlated features: check collinearity and decide what to drop or combine.
