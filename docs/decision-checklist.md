@@ -71,3 +71,9 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 
 - [ ] Repo structure, environment (polars, vega-altair, geospatial libraries), and data folder conventions.
 - [ ] GBIF account for the download API.
+
+## Future work
+
+- [ ] **Private find logger.** Scope a private-by-default app for logging finds (GPS, date, species, photos, optional iNaturalist ID link, notes). Can run in parallel with the model. See explainer section 7.
+- [x] **Logged finds as training data.** Yes in principle (Cassi, 2026-12-13): locations never public, but logged finds and empty searches may train the model.
+- [ ] **Stop predictions leaking private spots.** E.g. coarsen output resolution, or use private data only in a personal model. See explainer section 7.

@@ -6,6 +6,7 @@ A living document. It describes what the model is for, what it uses, how it work
 |---|---|---|
 | 0.1 | 2026-12-13 | First draft: goal, data sources, early design decisions. |
 | 0.2 | 2026-12-13 | First target changed from morels to chicken of the woods (D-005); model extent is one EPA Level III ecoregion (D-006); target-group background accepted (D-002). |
+| 0.3 | 2026-12-14 | Added section 7: future work (private find logger, privacy stance). |
 
 Related docs:
 - [decision-checklist.md](decision-checklist.md): decisions and tasks still open.
@@ -67,3 +68,19 @@ Full entries are in [decision-log.md](decision-log.md). Summary:
 - **Co-occurrence features may leak observer behavior:** a site with many records of other species is also a site people visit often. Needs a check once features exist.
 - **Presence-only output is relative:** scores rank sites; they are not calibrated probabilities of finding morels on a visit.
 - **Taxonomy:** *Morchella* species are hard to tell apart, so modeling at genus level is likely. **TBD**.
+
+## 7. Future work / roadmap
+
+**Private find logger.** An app or tool for recording foraged finds, similar to iNaturalist but private by default: finds are never made public.
+
+- Records GPS location, date, species, photos, and notes on conditions and quality of the find.
+- Optional link to iNaturalist to get help with identification, without publishing the location.
+- Useful on its own, with no model attached: keeping track of spots and the time windows when they produce. So it can be built alongside the model rather than after it.
+
+**Logged finds as training data.** Finds logged with this tool, including searches that turned up nothing, would be true presence/absence data from known search effort. That could supplement or validate the model and partly sidestep iNaturalist's observer bias (D-002).
+
+**Privacy stance (Cassi, 2026-12-13):** find locations are never made public, but logged data may be used to train the model. Privacy is designed in from the start.
+
+**Open question: keeping predictions from leaking spots.** A model trained on private finds could reveal them through its output (e.g. a sharp hot spot exactly on a logged patch). Options to weigh:
+- Coarsen the public output resolution so no single spot stands out.
+- Use private data only in a personal model whose maps only the owner sees; the public model uses public data only.
