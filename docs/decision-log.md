@@ -19,14 +19,20 @@ Status values: **proposed** (recommended, not yet confirmed by Cassi), **accepte
 
 ## D-002: Target-group background points as pseudo-absences
 
-- **Date:** 2026-12-13
-- **Status:** proposed (Cassi is reading up)
-- **Decision:** Use observations of related taxa (the "target group") as background points, rather than random points across the region.
+- **Date:** 2026-12-13 (proposed), accepted 2026-12-13
+- **Status:** accepted
+- **Decision:** Use observations of related taxa (the "target group") as background points, rather than random points across the region. For chicken of the woods (D-005), the starting target group is fungi observed in the same region during the target's observation season, with the season set from the data. Exact taxa, season window and number of background points are set after the data screen. A random-background model is also fit as a sanity check.
 - **Alternatives:**
   - Random background points across the region.
-  - Random background with a bias layer (e.g. distance to roads) as a covariate or weight.
-- **Rationale:** iNaturalist has no absences and is biased toward accessible places. Random background compares "places people go" with "everywhere", so the model partly learns access. Target-group background shares the same observer bias as the presences, so the difference between them is more likely to be habitat.
-- **Evidence:** Phillips et al. (2009), *Ecological Applications*, on sample selection bias and target-group background. To revisit with this project's data.
+  - Bias grid: sample background from a smoothed density of target-group records (copes better with sparse data, adds a bandwidth choice).
+  - Bias covariates (e.g. distance to roads, population) in training, held constant at prediction (Warton et al. 2013).
+  - Spatial thinning of presences (complements the above, does not replace them).
+- **Rationale:** iNaturalist has no absences and is biased toward accessible places. Presence records follow roughly habitat × effort. Maxent or logistic presence-vs-background estimates the ratio of presence density to background density. With random background, effort stays in that ratio, so the model partly learns access. With target-group background, background also follows effort, so effort cancels and the remaining signal is closer to habitat. This works only if the target group shares the target's effort pattern, which is why the group is limited to the same season.
+- **Known risks:**
+  - Overcorrection: people search where fungi grow, so a target group that shares the target's habitat too closely also cancels real habitat signal.
+  - Effort mismatch if the group is too broad (e.g. all-year fungi, or birders).
+  - TGB models score lower AUC than random-background models. That reflects a harder, more honest comparison, not a worse model.
+- **Evidence:** Phillips et al. (2009), *Ecological Applications*, on sample selection bias and target-group background. To check with this project's data: compare against the random-background model under spatial CV, and check whether the random-background map tracks roads and population.
 
 ## D-003: Start narrow
 
