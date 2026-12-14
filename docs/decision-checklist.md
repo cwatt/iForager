@@ -4,7 +4,7 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 
 ## Scope
 
-- [ ] **Study region.** Size matters: big enough for a few hundred clean presences, small enough to pull covariates quickly. Plan: screen candidate states for data, then choose the modeling extent (one state, an EPA Level III ecoregion, or a state split by ecoregion).
+- [ ] **Study region.** Size matters: big enough for a few hundred clean presences, small enough to pull covariates quickly. Decided (D-006): screen candidate states for data, then model one EPA Level III ecoregion. Still open: which one.
 - [ ] **Target taxon level.** *Morchella* genus vs. individual species (field ID to species is unreliable).
 - [ ] **Date range** of occurrences to include.
 
@@ -20,7 +20,7 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 
 *Data leakage* is when information about the test set gets into training, so the evaluation score is better than real-world performance. In spatial data this happens when train and test points sit close together: they share soil, climate, neighboring species and even the same observers, so the model is graded on near-copies of what it trained on. Overlapping buffers make this worse, because one patch of ground can feed features into both a training row and a test row.
 
-- [ ] **Spatial CV scheme.** Options include spatial block CV (split the region into blocks, hold whole blocks out), buffered leave-one-out, or environmental clustering.
+- [ ] **Spatial CV scheme.** Candidate: hold out whole Level IV ecoregions. Options include spatial block CV (split the region into blocks, hold whole blocks out), buffered leave-one-out, or environmental clustering.
 - [ ] **Block size.** Ideally at least the distance over which residuals stay correlated (estimate from a variogram or similar).
 - [ ] **Buffer exclusion.** Drop training points within some distance of test points so buffers cannot overlap across the split.
 - [ ] **Feature leakage check.** Make sure no feature is computed using the target's own presence (e.g. co-occurrence counts that include the morel record itself).
@@ -39,6 +39,8 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 - [ ] **Target group.** Which taxa count (all fungi? macrofungi only?), limited to the target's observation season, which is set per region from the data.
 - [ ] **Number of background points** and ratio to presences.
 - [ ] **Exclusions.** Whether background points can fall in cells with a presence.
+
+- [ ] **Indicator-species features.** Raw iNat neighborhood features vs. a two-stage design (model common indicator species first, use their predicted suitability as features). Raw features are missing in unvisited places. Plan: environment-only v1, then compare.
 
 ## Covariate processing
 

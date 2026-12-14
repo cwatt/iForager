@@ -5,7 +5,7 @@ A living document. It describes what the model is for, what it uses, how it work
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-13 | First draft: goal, data sources, early design decisions. |
-| 0.2 | 2026-12-13 | First target changed from morels to chicken of the woods (D-005). |
+| 0.2 | 2026-12-13 | First target changed from morels to chicken of the woods (D-005); model extent is one EPA Level III ecoregion (D-006). |
 
 Related docs:
 - [decision-checklist.md](decision-checklist.md): decisions and tasks still open.
@@ -17,7 +17,7 @@ Related docs:
 
 Predict the probability that a foragable species occurs at a site, so that new, unvisited foraging spots can be identified.
 
-- **First target:** chicken of the woods (*Laetiporus* spp.) in one region (D-005). Region: **TBD**, screened state by state.
+- **First target:** chicken of the woods (*Laetiporus* spp.) in one region (D-005). Region: one EPA Level III ecoregion (D-006), chosen after a state-by-state data screen.
 - **Later targets:** morels, chanterelles, black trumpets, ramps, berries.
 - **Output:** a probability (or relative suitability) surface over the region, shown as a map. Format: **TBD**.
 

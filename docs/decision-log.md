@@ -62,3 +62,14 @@ Status values: **proposed** (recommended, not yet confirmed by Cassi), **accepte
   - It grows on host trees (often oaks), so the model may mostly learn a host-tree map.
   - Many records come from parks and street trees, which forest-only tree data (USFS/FIA) does not cover.
 - **Evidence:** Reasoning only so far. Confirm in the data screen (record counts, share research grade, share obscured, positional accuracy and season window by state). Morels remain a later target.
+
+## D-006: Model extent is one EPA Level III ecoregion
+
+- **Date:** 2026-12-13
+- **Status:** accepted (which ecoregion is TBD)
+- **Decision:** Screen candidate states for data, then model within one EPA Level III ecoregion. Points are pulled by state (or polygon) and assigned to ecoregions by a spatial join with the EPA ecoregion polygons.
+- **Alternatives:**
+  - One state as the extent.
+  - A state split by ecoregion.
+- **Rationale:** The extent defines the "available environment" that the background is compared against. Ecoregion boundaries follow climate, geology, soils and vegetation, while state lines are arbitrary. Ecoregion data is free and well documented. Inside one Level III ecoregion, the ecoregion label is the same everywhere, so it sets the extent and is not a feature. The nested Level IV ecoregions are a candidate for spatial CV blocks (D-004).
+- **Evidence:** EPA Level III and IV ecoregions of the continental US: https://www.epa.gov/eco-research/level-iii-and-iv-ecoregions-continental-united-states. The data screen will show which ecoregion has enough clean records.
