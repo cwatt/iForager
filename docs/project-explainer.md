@@ -9,6 +9,7 @@ A living document. It describes what the model is for, what it uses, how it work
 | 0.3 | 2026-12-14 | Added section 7: future work (private find logger, privacy stance). |
 | 0.4 | 2026-12-14 | Climate source is PRISM (D-007). NLCD land cover added (D-008). |
 | 0.5 | 2026-12-19 | Pilot is morels again, as a where-and-when model with weather windows (D-009). Co-occurring species kept as features, built to avoid leakage; indicator hosts added (D-010). |
+| 0.6 | 2026-12-19 | Study extent: four adjacent Level III ecoregions around Ohio (D-011), from the data screen. |
 
 Related docs:
 - [decision-checklist.md](decision-checklist.md): decisions and tasks still open.
@@ -20,7 +21,7 @@ Related docs:
 
 Predict the probability that a foragable species occurs at a site, so that new, unvisited foraging spots can be identified.
 
-- **First target:** morels (*Morchella*, genus level) in one region (D-009). Region: one EPA Level III ecoregion (D-006), chosen after a data screen of *Morchella* and *Laetiporus* by state and year.
+- **First target:** morels (*Morchella*, genus level) in one region (D-009). Region: four adjacent EPA Level III ecoregions around Ohio (Western Allegheny Plateau, Eastern Corn Belt Plains, Erie Drift Plain, Southern Michigan/Northern Indiana Drift Plains; D-011), chosen after a [data screen](data-screen/README.md) of *Morchella* and *Laetiporus*.
 - **Where and when:** the model predicts where morels are fruiting *on a given date*, using the weather leading up to it, not only where they can grow (D-009).
 - **Later targets:** chicken of the woods (the earlier pilot, D-005), chanterelles, black trumpets, ramps, berries.
 - **Output:** a relative suitability surface over the region for a chosen date, shown as a map. Format: **TBD**.
@@ -66,18 +67,19 @@ Full entries are in [decision-log.md](decision-log.md). Summary:
 - **D-003: start narrow.** One species, one region, end to end, before expanding to other species or regions.
 - **D-004: spatial cross-validation is a priority.** Nearby sites share habitat and observers, so a random split lets the model "see" the test set during training and overstates performance. Exact method **TBD**.
 - **D-005: chicken of the woods first.** Superseded by D-009.
-- **D-006: model extent is one EPA Level III ecoregion,** picked after a data screen. Which one is **TBD**.
+- **D-006: model extent follows EPA Level III ecoregions,** picked after a data screen. Amended by D-011.
 - **D-007: PRISM is the only climate source.** It is finer than WorldClim, covers the same years as iNat, and has daily data for weather windows.
 - **D-008: NLCD land cover** as buffered class shares, matched to the observation year. Buffer radius **TBD**.
 - **D-009: morels as the pilot, with a where-and-when model.** Morels fruit in a short, weather-triggered spring window, so cumulative rain and warming should carry strong signal. Bias toward places near people is fine in the output (foragers search there), but not in the model, so target-group background stays. Validate on held-out regions and held-out years.
 - **D-010: co-occurring species kept, built to avoid leakage.** Indicator hosts (elm, ash, apple, tulip poplar) become habitat layers. Other iNat species become a smoothed surface from other years or folds, so the model never sees the walk that found the morel. Kept only if they beat the hosts-only model.
+- **D-011: study extent is four adjacent ecoregions around Ohio** (70, 55, 61, 56): 1,037 clean morel presences, enough for each held-out year in 2023–2026, and a natural leave-one-ecoregion-out CV design. One ecoregion alone had too few records per year.
 
 ## 6. Known risks and limitations
 
 - **Observer bias:** sampling effort is uneven. D-002 reduces it but does not remove it.
 - **Spatial autocorrelation and leakage:** handled by D-004 once designed.
 - **Co-occurrence features may leak observer behavior:** a site with many records of other species is also a site people visit often, and species from the same walk as the morel mostly record effort. Handled by how the features are built (D-010) and tested by ablation.
-- **Sparse, secretive morel data:** morel hunters often hide or obscure locations. The data screen checks whether there are enough records, and enough years, in one ecoregion.
+- **Sparse, secretive morel data:** morel hunters often hide or obscure locations. The data screen found that only 37% of US morel records are clean, and about a third are obscured. That is why the extent covers four ecoregions (D-011).
 - **Temporal overcorrection:** if rain brings out all fungi and their observers, a date-matched fungi background cancels part of the rain signal. Compare with a background drawn at random in time (D-009).
 - **Presence-only output is relative:** scores rank sites; they are not calibrated probabilities of finding morels on a visit.
 - **Taxonomy:** *Morchella* species are hard to tell apart, so modeling at genus level is likely. **TBD**.

@@ -148,3 +148,20 @@ Not a decision. Barber et al. (2022) found that target-group background beat the
   - A surface built from other years or other folds is available everywhere, and the model never sees the walk that found the morel. Hosts avoid the iNat effort problem entirely.
 - **Known risks:** Smoothing bandwidth is a new tuning choice. The surface still reflects where people look, so normalize it by target-group effort. Host maps are forest-only and may miss yard and orchard trees.
 - **Evidence:** To test: the ablation above under spatial and temporal CV. The co-occurrence features earn their place only if they beat the hosts-only model on held-out regions and years.
+
+## D-011: Study extent is a block of four adjacent Level III ecoregions around Ohio
+
+- **Date:** 2026-12-19
+- **Status:** accepted (amends D-006)
+- **Decision:** Model the morel pilot over four adjacent EPA Level III ecoregions: Western Allegheny Plateau (70), Eastern Corn Belt Plains (55), Erie Drift Plain (61) and Southern Michigan/Northern Indiana Drift Plains (56). Together they cover about 252,000 km² of OH, IN, MI, PA, WV and KY. D-006's reasoning still holds (ecoregion lines follow habitat, state lines don't), but the extent is now a set of ecoregions instead of one. The ecoregion label is no longer constant, so it becomes a CV block (leave one ecoregion out) and, if useful, a feature.
+- **Alternatives:**
+  - Western Allegheny Plateau (70) alone: the most clean morels of any single ecoregion (386) and keeps D-006 as written, but has only about 40–80 presences per held-out year, and one observer made 13% of its clean records.
+  - Northern Piedmont (64): the most even yearly counts and the least observer concentration, but a low morel rate (9.9 per 1,000 in-season fungi), mostly urban, and only 38% of morel records precise.
+- **Rationale:**
+  - A where-and-when model (D-009) has to score each held-out year on its own records. The block has 1,037 clean morel presences and 126–232 a year for 2023–2026, about 3 times what ecoregion 70 has alone.
+  - It spans a north–south spring gradient, so the timing model sees a range of weather.
+  - Four ecoregions give a natural spatial CV design (D-004): train on three and test on the fourth, which checks how well the model transfers to new habitat.
+  - All four have high morel rates per unit of fungi-observing effort (18–44 per 1,000), so morels there are common, not just heavily searched.
+  - Chicken of the woods is also well covered here (3,605 clean presences), so it can be added later without changing the extent.
+- **Known risks:** The habitats differ: the forested plateau (70) versus farmland with woodlots (55, 56). That makes leave-one-ecoregion-out a hard test, and pooled scores can hide a poor fit in one ecoregion, so report scores per ecoregion. Records are concentrated in 2023–2026, so held-out-year validation before 2022 is weak.
+- **Evidence:** Data screen, `docs/data-screen/README.md` (PR 6): GBIF pull on 2026-12-19, where a clean presence is iNat research grade, 2015 or later, March–June, and located to within 1 km.

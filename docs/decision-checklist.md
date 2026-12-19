@@ -4,10 +4,12 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 
 ## Scope
 
-- [ ] **Study region.** Size matters: big enough for a few hundred clean presences, small enough to pull covariates quickly. Decided (D-006): screen candidate states for data, then model one EPA Level III ecoregion. Still open: which one.
+- [x] **Study region.** Four adjacent EPA Level III ecoregions around Ohio: 70, 55, 61 and 56 (D-011, amends D-006). Data screen in [data-screen/README.md](data-screen/README.md).
 - [x] **Pilot species and framing.** Morels, as a where-and-when model (D-009, supersedes D-005).
 - [ ] **Target taxon level.** *Morchella* genus (leaning; species are hard to tell apart and iNat IDs below genus are uneven) vs. a species group (e.g. yellow vs. black morels, which may differ in hosts and timing).
 - [ ] **Date range** of occurrences to include. Needs enough years with records to hold out whole years.
+- [ ] **Use of obscured records.** About a third of morel records are obscured (about 20 km uncertainty). They can't inform habitat, but they could inform a coarse timing model. See the data screen.
+- [ ] **Observer concentration.** In some ecoregions, one person made 13–31% of the clean morel records. Consider grouping CV folds by observer, or capping records per observer.
 - [ ] **Morel season window** per region, set from the data. It also defines the target group's season (D-002).
 
 ## Sampling unit and features
@@ -25,7 +27,7 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 *Data leakage* is when information about the test set gets into training, so the evaluation score is better than real-world performance. In spatial data this happens when train and test points sit close together: they share soil, climate, neighboring species and even the same observers, so the model is graded on near-copies of what it trained on. Overlapping buffers make this worse, because one patch of ground can feed features into both a training row and a test row.
 
 - [ ] **Temporal CV.** Hold out whole years (D-009), combined with spatial blocks. Feasibility depends on records per year from the data screen.
-- [ ] **Spatial CV scheme.** Candidate: hold out whole Level IV ecoregions. Options include spatial block CV (split the region into blocks, hold whole blocks out), buffered leave-one-out, or environmental clustering.
+- [ ] **Spatial CV scheme.** Candidates: leave one of the four Level III ecoregions out (D-011), or hold out whole Level IV ecoregions. Options include spatial block CV (split the region into blocks, hold whole blocks out), buffered leave-one-out, or environmental clustering.
 - [ ] **Block size.** Ideally at least the distance over which residuals stay correlated (estimate from a variogram or similar).
 - [ ] **Buffer exclusion.** Drop training points within some distance of test points so buffers cannot overlap across the split.
 - [ ] **Feature leakage check.** Make sure no feature is computed using the target's own presence (e.g. co-occurrence counts that include the morel record itself).
