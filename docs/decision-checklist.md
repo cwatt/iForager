@@ -5,21 +5,26 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 ## Scope
 
 - [ ] **Study region.** Size matters: big enough for a few hundred clean presences, small enough to pull covariates quickly. Decided (D-006): screen candidate states for data, then model one EPA Level III ecoregion. Still open: which one.
-- [ ] **Target taxon level.** *Laetiporus* genus (leaning, D-005) vs. individual species (iNat ID below genus is uneven).
-- [ ] **Date range** of occurrences to include.
+- [x] **Pilot species and framing.** Morels, as a where-and-when model (D-009, supersedes D-005).
+- [ ] **Target taxon level.** *Morchella* genus (leaning; species are hard to tell apart and iNat IDs below genus are uneven) vs. a species group (e.g. yellow vs. black morels, which may differ in hosts and timing).
+- [ ] **Date range** of occurrences to include. Needs enough years with records to hold out whole years.
+- [ ] **Morel season window** per region, set from the data. It also defines the target group's season (D-002).
 
 ## Sampling unit and features
 
 - [ ] **Sampling unit.** A fixed grid (each cell is one row; simple and maps directly to output) vs. a radius buffer around each point (closer to how a forager thinks about a spot, but buffers overlap).
 - [ ] **Grid cell size or buffer radius.** Trade-off between matching covariate resolution and having enough records per unit.
-- [ ] **Co-occurrence radius.** Distance used to count the species around a site, and whether to use counts, relative abundance or presence/absence.
-- [ ] **Co-occurrence bias check.** Confirm these features capture habitat, not just how heavily a place is visited (e.g. normalize by total observation count).
+- [ ] **Co-occurrence surface (D-010).** Smoothed density vs. two-stage indicator-species model; smoothing bandwidth; which species; presence/absence vs. counts (Cassi leans presence/absence). Built only from other years or CV folds.
+- [ ] **Co-occurrence bias check.** Confirm these features capture habitat, not just how heavily a place is visited (e.g. normalize by target-group effort).
+- [ ] **Indicator hosts (D-010).** Host list (elm, ash, apple, tulip poplar to start) and the source raster.
+- [ ] **Ablation plan.** Environment only vs. + hosts vs. + hosts + co-occurrence, under spatial and temporal CV.
 - [ ] **Feature list** for soil, terrain and climate.
 
 ## Spatial leakage
 
 *Data leakage* is when information about the test set gets into training, so the evaluation score is better than real-world performance. In spatial data this happens when train and test points sit close together: they share soil, climate, neighboring species and even the same observers, so the model is graded on near-copies of what it trained on. Overlapping buffers make this worse, because one patch of ground can feed features into both a training row and a test row.
 
+- [ ] **Temporal CV.** Hold out whole years (D-009), combined with spatial blocks. Feasibility depends on records per year from the data screen.
 - [ ] **Spatial CV scheme.** Candidate: hold out whole Level IV ecoregions. Options include spatial block CV (split the region into blocks, hold whole blocks out), buffered leave-one-out, or environmental clustering.
 - [ ] **Block size.** Ideally at least the distance over which residuals stay correlated (estimate from a variogram or similar).
 - [ ] **Buffer exclusion.** Drop training points within some distance of test points so buffers cannot overlap across the split.
@@ -40,7 +45,8 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 - [ ] **Number of background points** and ratio to presences.
 - [ ] **Exclusions.** Whether background points can fall in cells with a presence.
 
-- [ ] **Indicator-species features.** Raw iNat neighborhood features vs. a two-stage design (model common indicator species first, use their predicted suitability as features). Raw features are missing in unvisited places. Plan: environment-only v1, then compare.
+- [x] **Indicator-species features.** Kept, as hosts plus a leakage-safe co-occurrence surface, tested by ablation (D-010). Construction details are open under "Sampling unit and features".
+- [ ] **Background in time.** Check for temporal overcorrection: compare the date-matched fungi background with a background drawn at random in time (D-009).
 
 ## Covariate processing
 
@@ -51,7 +57,8 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 - [ ] Common resolution, projection (CRS) and extent; resampling method per layer.
 - [ ] Missing data and edge handling (e.g. SSURGO gaps, water, urban areas).
 - [ ] Correlated features: check collinearity and decide what to drop or combine.
-- [ ] **Temporal alignment of climate.** Static climate normals vs. conditions before each observation (e.g. rain in the prior 2 to 4 weeks, soil temperature at fruiting). Background points need dates too if we use windows.
+- [x] **Temporal alignment of climate.** Use weather windows before each record date, not normals alone (D-009). Background points keep their own dates.
+- [ ] **Weather window features.** Window lengths for cumulative rainfall; growing degree-days (base temperature and start date); whether to add a soil temperature proxy.
 
 ## Modeling
 
