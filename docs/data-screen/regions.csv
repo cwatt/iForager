@@ -1,0 +1,13 @@
+taxon,region,n_target,n_target_season,n_fungi_season,pop_m,per_m_people,per_1k_fungi
+laetiporus,East Coast,19022,18278,1165872,121.91,156.03,15.68
+laetiporus,Midwest,11482,11241,827242,68.99,166.43,13.59
+laetiporus,West Coast,10621,9880,567299,51.49,206.27,17.42
+laetiporus,Inland South,2981,2715,276245,61.97,48.10,9.83
+laetiporus,Alaska / Hawaii,533,510,107601,2.19,243.38,4.74
+laetiporus,Arid / Mountain West,158,149,249533,24.91,6.34,0.60
+morchella,Midwest,4660,4642,265605,68.99,67.55,17.48
+morchella,West Coast,4075,3468,239978,51.49,79.14,14.45
+morchella,East Coast,3445,3428,419056,121.91,28.26,8.18
+morchella,Inland South,1035,1029,147785,61.97,16.70,6.96
+morchella,Arid / Mountain West,827,722,74068,24.91,33.20,9.75
+morchella,Alaska / Hawaii,108,79,23797,2.19,49.32,3.32
