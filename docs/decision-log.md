@@ -55,7 +55,7 @@ Status values: **proposed** (recommended, not yet confirmed by Cassi), **accepte
 ## D-005: Chicken of the woods as the first target species
 
 - **Date:** 2026-12-13
-- **Status:** accepted
+- **Status:** superseded by D-009 (morels are the pilot again, now with a where-and-when model)
 - **Decision:** Start with chicken of the woods (*Laetiporus* spp.) instead of morels. Likely modeled at genus level, because the eastern US has more than one species (*L. sulphureus*, *L. cincinnatus*) and iNat IDs below genus are uneven.
 - **Alternatives:**
   - Morels (*Morchella* spp.), the original first target (D-003).
@@ -114,3 +114,37 @@ Status values: **proposed** (recommended, not yet confirmed by Cassi), **accepte
 ## Note: lessons from Barber et al. (2022) for D-002
 
 Not a decision. Barber et al. (2022) found that target-group background beat the other bias corrections they tested for 58 hoverfly species in Great Britain. It also overcompensated in poorly sampled areas, inflating suitability there. Their records came from a structured recording scheme with known effort, which is cleaner than iNat, so expect a smaller benefit here. Check the maps for inflated suitability in rural, little-visited parts of the ecoregion. The paper also tested bias covariates (human population density from GPWv4, and travel time to cities). That remains an alternative in D-002 and a candidate ablation.
+
+## D-009: Morels as the pilot, with a where-and-when model
+
+- **Date:** 2026-12-19
+- **Status:** accepted (supersedes D-005; which ecoregion and the weather windows are TBD)
+- **Decision:** Switch the pilot back to morels (*Morchella*, genus level) and make the model spatiotemporal: predict where *and when* morels are fruiting, not only where they can grow. Each row is a site on a date. Features are habitat (soil, terrain, land cover, indicator hosts) plus weather in the days and weeks before that date, such as cumulative rainfall and growing degree-days. Co-occurring species stay in as features, tested by ablation (D-010). Validate on held-out regions *and* held-out years.
+- **Alternatives:**
+  - Keep chicken of the woods first, then add morels. A simpler pipeline to learn on, but it delays the weather story, and *Laetiporus* fruits over a long season, so timing carries less signal.
+  - Morels with location only (no timing). Fastest, but it drops the part of the idea that the domain expertise supports.
+- **Rationale:**
+  - Idea from Cassi's husband, a PhD mycologist. Morels have a short, weather-triggered fruiting window in spring, so cumulative rain and warming should carry strong signal. A where-and-when map is also more useful to a forager than a where-only map.
+  - Bias toward places near people is fine in the *output*, because foragers search near roads and towns. It is not fine in the *model*: without effort correction it learns "where people post to iNat", not "where morels fruit", and ranks a busy park above a better, quieter woodlot. So target-group background (D-002) stays. It does not push predictions away from people; it stops the model treating "many people" as "many morels".
+  - Target-group background suits a where-and-when model, because every background record has a date, so the same weather windows can be computed for presences and background alike.
+- **Known risks:**
+  - Sparser data. Morel hunters are secretive (the reason for D-005), so records may be few or obscured. The study region must have enough of them, in enough years, to hold out whole years.
+  - Temporal overcorrection. If rain brings out all fungi, and all fungi observers, then a date-matched fungi background cancels part of the rain signal. The model then learns how morels respond to weather *relative to other fungi*. Check against a background drawn at random in time.
+  - The spring target group is smaller than the summer-fall one, so the background may be thin. Set the window from the data.
+  - D-008's rationale was written for a wood-decay fungus. NLCD still applies (forest type, disturbance, edges), but the buffer radius should be set for morels.
+- **Evidence:** Domain expertise so far. The data screen now covers *Morchella* and *Laetiporus*, with counts per year, to check record numbers, the share obscured and whether holding out years is feasible.
+
+## D-010: Keep co-occurring species as features, built to avoid leakage
+
+- **Date:** 2026-12-19
+- **Status:** accepted in principle (how the co-occurrence surface is built is proposed, not yet decided)
+- **Decision:** Use other species in two ways. (1) **Indicator hosts** as habitat layers: trees linked to morels, such as dead or dying elms, ash, old apple orchards and tulip poplar, taken from tree species maps rather than from iNat. (2) **Co-occurring species** from iNat/GBIF, turned into a smoothed surface (e.g. kernel density or a two-stage indicator-species model) built only from records in earlier years or other CV folds. Compare three models: environment only, + hosts, + hosts + co-occurrence.
+- **Alternatives:**
+  - Raw co-occurrence features: species logged within a radius of each record, in the same time window.
+  - Drop co-occurrence and rely on hosts and environment alone.
+- **Rationale:**
+  - Cassi's argument: species that respond to the same habitat and weather can act as sensors for microhabitat that the soil, terrain and climate layers can't see. That is the strongest case for keeping them, and the original bootcamp intuition (D-001).
+  - Raw co-occurrence leaks in two ways. Species logged by the same person on the same walk mostly say "someone was out hunting fungi here", which is effort, not habitat. And at prediction time nobody has logged the species at an unvisited spot, so the feature is missing exactly where it is needed.
+  - A surface built from other years or other folds is available everywhere, and the model never sees the walk that found the morel. Hosts avoid the iNat effort problem entirely.
+- **Known risks:** Smoothing bandwidth is a new tuning choice. The surface still reflects where people look, so normalize it by target-group effort. Host maps are forest-only and may miss yard and orchard trees.
+- **Evidence:** To test: the ablation above under spatial and temporal CV. The co-occurrence features earn their place only if they beat the hosts-only model on held-out regions and years.
