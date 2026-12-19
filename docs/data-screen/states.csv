@@ -1,0 +1,103 @@
+state,n_fungi_season,n_target,n_target_season,taxon,pop_m,region,per_m_people,per_1k_fungi
+California,270619,8860,8163,laetiporus,39.54,West Coast,224.08,30.16
+Pennsylvania,207090,3993,3877,laetiporus,13.00,East Coast,307.15,18.72
+New York,184632,3049,2992,laetiporus,20.20,East Coast,150.94,16.21
+Ohio,92399,2755,2701,laetiporus,11.80,Midwest,233.47,29.23
+Massachusetts,74258,2027,2003,laetiporus,7.03,East Coast,288.34,26.97
+Virginia,87575,1998,1947,laetiporus,8.63,East Coast,231.52,22.23
+Michigan,182378,1953,1940,laetiporus,10.08,Midwest,193.75,10.64
+Minnesota,105351,1758,1740,laetiporus,5.71,Midwest,307.88,16.52
+Maryland,58861,1651,1615,laetiporus,6.18,East Coast,267.15,27.44
+Illinois,102827,1493,1445,laetiporus,12.81,Midwest,116.55,14.05
+North Carolina,143504,1323,1242,laetiporus,10.44,East Coast,126.72,8.65
+New Jersey,62082,1270,1247,laetiporus,9.29,East Coast,136.71,20.09
+Washington,202524,1218,1195,laetiporus,7.71,West Coast,157.98,5.90
+Indiana,63061,1143,1112,laetiporus,6.79,Midwest,168.34,17.63
+Wisconsin,113223,1059,1052,laetiporus,5.89,Midwest,179.80,9.29
+Tennessee,65145,909,867,laetiporus,6.91,Inland South,131.55,13.31
+Georgia,68824,766,630,laetiporus,10.71,East Coast,71.52,9.15
+Connecticut,33929,682,672,laetiporus,3.61,East Coast,188.92,19.81
+Missouri,39580,664,611,laetiporus,6.15,Midwest,107.97,15.44
+West Virginia,46874,625,599,laetiporus,1.79,Inland South,349.16,12.78
+Kentucky,20288,555,534,laetiporus,4.51,Inland South,123.06,26.32
+Oregon,94156,543,522,laetiporus,4.24,West Coast,128.07,5.54
+Alaska,100112,514,503,laetiporus,0.73,Alaska / Hawaii,704.11,5.02
+Vermont,37896,407,401,laetiporus,0.64,East Coast,635.94,10.58
+Iowa,28791,374,368,laetiporus,3.19,Midwest,117.24,12.78
+New Hampshire,36721,367,361,laetiporus,1.38,East Coast,265.94,9.83
+Texas,50504,358,335,laetiporus,29.15,Inland South,12.28,6.63
+Maine,46928,337,333,laetiporus,1.36,East Coast,247.79,7.10
+South Carolina,20603,285,218,laetiporus,5.12,East Coast,55.66,10.58
+Rhode Island,9475,259,252,laetiporus,1.10,East Coast,235.45,26.60
+Florida,69348,224,120,laetiporus,21.54,East Coast,10.40,1.73
+Delaware,11190,202,194,laetiporus,0.99,East Coast,204.04,17.34
+Arkansas,19312,197,153,laetiporus,3.01,Inland South,65.45,7.92
+District of Columbia,12956,182,174,laetiporus,0.69,East Coast,263.77,13.43
+Alabama,32431,182,123,laetiporus,5.02,Inland South,36.25,3.79
+Kansas,35087,103,95,laetiporus,2.94,Midwest,35.03,2.71
+Nebraska,26280,87,85,laetiporus,1.96,Midwest,44.39,3.23
+Mississippi,12554,63,40,laetiporus,2.96,Inland South,21.28,3.19
+Louisiana,21254,56,36,laetiporus,4.66,Inland South,12.02,1.69
+Idaho,47025,52,48,laetiporus,1.84,Arid / Mountain West,28.26,1.02
+Arizona,39064,51,49,laetiporus,7.15,Arid / Mountain West,7.13,1.25
+South Dakota,17308,49,49,laetiporus,0.89,Midwest,55.06,2.83
+North Dakota,20957,44,43,laetiporus,0.78,Midwest,56.41,2.05
+Montana,29245,40,39,laetiporus,1.08,Arid / Mountain West,37.04,1.33
+Oklahoma,7883,36,28,laetiporus,3.96,Inland South,9.09,3.55
+Hawaii,7489,19,7,laetiporus,1.46,Alaska / Hawaii,13.01,0.93
+Nevada,4383,8,7,laetiporus,3.10,Arid / Mountain West,2.58,1.60
+Colorado,69830,3,2,laetiporus,5.77,Arid / Mountain West,0.52,0.03
+Utah,18420,3,3,laetiporus,3.27,Arid / Mountain West,0.92,0.16
+New Mexico,15998,1,1,laetiporus,2.12,Arid / Mountain West,0.47,0.06
+Wyoming,25568,0,0,laetiporus,0.58,Arid / Mountain West,0.00,0.00
+California,161969,2402,1830,morchella,39.54,West Coast,60.75,11.30
+Pennsylvania,72333,1238,1236,morchella,13.00,East Coast,95.23,17.09
+Michigan,37178,1126,1120,morchella,10.08,Midwest,111.71,30.13
+Washington,49818,947,923,morchella,7.71,West Coast,122.83,18.53
+Ohio,33343,793,789,morchella,11.80,Midwest,67.20,23.66
+Oregon,28191,726,715,morchella,4.24,West Coast,171.23,25.36
+Illinois,35917,674,673,morchella,12.81,Midwest,52.62,18.74
+Indiana,17593,583,579,morchella,6.79,Midwest,85.86,32.91
+New York,52533,545,538,morchella,20.20,East Coast,26.98,10.24
+Wisconsin,33143,479,478,morchella,5.89,Midwest,81.32,14.42
+Virginia,35142,358,358,morchella,8.63,East Coast,41.48,10.19
+Missouri,18069,314,313,morchella,6.15,Midwest,51.06,17.32
+Minnesota,34683,309,308,morchella,5.71,Midwest,54.12,8.88
+Utah,6915,279,278,morchella,3.27,Arid / Mountain West,85.32,40.20
+North Carolina,50808,273,272,morchella,10.44,East Coast,26.15,5.35
+Maryland,25911,269,269,morchella,6.18,East Coast,43.53,10.38
+Georgia,31318,257,254,morchella,10.71,East Coast,24.00,8.11
+West Virginia,15548,246,246,morchella,1.79,Inland South,137.43,15.82
+Idaho,12732,228,170,morchella,1.84,Arid / Mountain West,123.91,13.35
+Tennessee,28645,214,212,morchella,6.91,Inland South,30.97,7.40
+Iowa,13055,206,206,morchella,3.19,Midwest,64.58,15.78
+Kentucky,10000,166,166,morchella,4.51,Inland South,36.81,16.60
+Vermont,10101,153,153,morchella,0.64,East Coast,239.06,15.15
+Massachusetts,24722,116,113,morchella,7.03,East Coast,16.50,4.57
+Arkansas,10262,114,112,morchella,3.01,Inland South,37.87,10.91
+Colorado,16435,105,83,morchella,5.77,Arid / Mountain West,18.20,5.05
+New Jersey,22895,102,101,morchella,9.29,East Coast,10.98,4.41
+Kansas,17416,101,101,morchella,2.94,Midwest,34.35,5.80
+Oklahoma,4808,94,94,morchella,3.96,Inland South,23.74,19.55
+Alaska,19531,92,75,morchella,0.73,Alaska / Hawaii,126.03,3.84
+Alabama,19768,87,87,morchella,5.02,Inland South,17.33,4.40
+Arizona,17996,79,79,morchella,7.15,Arid / Mountain West,11.05,4.39
+Montana,8072,65,57,morchella,1.08,Arid / Mountain West,60.19,7.06
+Texas,35496,64,64,morchella,29.15,Inland South,2.20,1.80
+Connecticut,9155,49,49,morchella,3.61,East Coast,13.57,5.35
+Mississippi,6684,45,43,morchella,2.96,Inland South,15.20,6.43
+Nebraska,10829,43,43,morchella,1.96,Midwest,21.94,3.97
+Wyoming,3457,35,24,morchella,0.58,Arid / Mountain West,60.34,6.94
+New Mexico,6294,28,24,morchella,2.12,Arid / Mountain West,13.21,3.81
+South Dakota,7178,21,21,morchella,0.89,Midwest,23.60,2.93
+District of Columbia,5814,18,18,morchella,0.69,East Coast,26.09,3.10
+South Carolina,9685,16,16,morchella,5.12,East Coast,3.12,1.65
+Hawaii,4266,16,4,morchella,1.46,Alaska / Hawaii,10.96,0.94
+Maine,12379,14,14,morchella,1.36,East Coast,10.29,1.13
+Delaware,3507,14,14,morchella,0.99,East Coast,14.14,3.99
+New Hampshire,8151,12,12,morchella,1.38,East Coast,8.70,1.47
+North Dakota,7201,11,11,morchella,0.78,Midwest,14.10,1.53
+Rhode Island,2905,10,10,morchella,1.10,East Coast,9.09,3.44
+Nevada,2167,8,7,morchella,3.10,Arid / Mountain West,2.58,3.23
+Louisiana,16574,5,5,morchella,4.66,Inland South,1.07,0.30
+Florida,41697,1,1,morchella,21.54,East Coast,0.05,0.02
