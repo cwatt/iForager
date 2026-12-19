@@ -1,2 +1,4 @@
-data/
+# data stays local: the folder is tracked (for its readme), its contents are not
+data/*
+!data/README.md
 __pycache__/
