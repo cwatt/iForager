@@ -10,7 +10,7 @@ A living document. It describes what the model is for, what it uses, how it work
 | 0.4 | 2026-12-14 | Climate source is PRISM (D-007). NLCD land cover added (D-008). |
 | 0.5 | 2026-12-19 | Pilot is morels again, as a where-and-when model with weather windows (D-009). Co-occurring species kept as features, built to avoid leakage; indicator hosts added (D-010). |
 | 0.6 | 2026-12-19 | Study extent: four adjacent Level III ecoregions around Ohio (D-011), from the data screen. |
-| 0.7 | 2026-12-20 | Great Morel sightings reports added as an independent check on season timing only (D-012). |
+| 0.7 | 2026-12-20 | Great Morel sightings reports considered and not used (D-012). |
 
 Related docs:
 - [decision-checklist.md](decision-checklist.md): decisions and tasks still open.
@@ -43,7 +43,6 @@ The idea started as a bootcamp project ("FungAI"): k-means clustering on the rel
 | Terrain | USGS 3DEP DEM | 3DEP downloads or The National Map services | Elevation, slope, aspect (and derived features **TBD**) |
 | Climate | PRISM, 800 m (D-007) | PRISM FTP / web service (Cloud Optimized GeoTIFFs) | Daily data for weather windows before each record date (cumulative rainfall, growing degree-days; D-009); 1991–2020 normals as habitat context |
 | Land cover | USGS Annual NLCD, 30 m, 1985–2025 (D-008) | USGS EROS / MRLC bulk download | Share of each land-cover class within a buffer, matched to the observation year |
-| Morel timing reports | The Great Morel sightings maps (D-012) | Map export (GeoJSON / KML), **only with the owner's written consent**, which the site's terms require | Independent check of predicted season onset. Not used as presences: pins are by zip or town, unverified, and have no matching background |
 | Climate (fallback) | NOAA NCEI Climate Data Online station data | CDO API | Only if gridded data falls short |
 
 Versions, extents and resolutions of each source are **TBD**, and get recorded here once a region is chosen.
@@ -75,7 +74,7 @@ Full entries are in [decision-log.md](decision-log.md). Summary:
 - **D-009: morels as the pilot, with a where-and-when model.** Morels fruit in a short, weather-triggered spring window, so cumulative rain and warming should carry strong signal. Bias toward places near people is fine in the output (foragers search there), but not in the model, so target-group background stays. Validate on held-out regions and held-out years.
 - **D-010: co-occurring species kept, built to avoid leakage.** Indicator hosts (elm, ash, apple, tulip poplar) become habitat layers. Other iNat species become a smoothed surface from other years or folds, so the model never sees the walk that found the morel. Kept only if they beat the hosts-only model.
 - **D-011: study extent is four adjacent ecoregions around Ohio** (70, 55, 61, 56): 1,037 clean morel presences, enough for each held-out year in 2023–2026, and a natural leave-one-ecoregion-out CV design. One ecoregion alone had too few records per year.
-- **D-012: Great Morel sightings check timing only.** Self-reported first-sighting dates show the spring front moving north each year, from people outside iNat. Too coarse (zip or town) and too unverified to use as presence points, and there is no matching background to correct their effort bias.
+- **D-012: The Great Morel sightings are not used.** Their terms require the owner's written permission, and pins are by zip code or town, not GPS. Timing is validated on held-out years of iNat records instead.
 
 ## 6. Known risks and limitations
 
