@@ -165,3 +165,25 @@ Not a decision. Barber et al. (2022) found that target-group background beat the
   - Chicken of the woods is also well covered here (3,605 clean presences), so it can be added later without changing the extent.
 - **Known risks:** The habitats differ: the forested plateau (70) versus farmland with woodlots (55, 56). That makes leave-one-ecoregion-out a hard test, and pooled scores can hide a poor fit in one ecoregion, so report scores per ecoregion. Records are concentrated in 2023–2026, so held-out-year validation before 2022 is weak.
 - **Evidence:** Data screen, `docs/data-screen/README.md` (PR 6): GBIF pull on 2026-12-19, where a clean presence is iNat research grade, 2015 or later, March–June, and located to within 1 km.
+
+## D-012: Great Morel sightings validate timing only, not location
+
+- **Date:** 2026-12-20
+- **Status:** accepted in principle (Cassi, 2026-12-20). Before any data is pulled: confirm the site's terms of use and the export format. How "onset" is defined and scored is proposed, not decided.
+- **Decision:** Use the public sightings reports on The Great Morel (https://www.thegreatmorel.com/morel-sightings/) as an independent check on *when* the morel season starts, and keep them out of the training data and out of the location model. For each area and year, take the earliest reported sighting dates as an observed onset and compare it with the onset the where-and-when model (D-009) predicts from rain and degree-days.
+- **Alternatives:**
+  - Add the reports as presence points alongside iNat. More records, from many people who never use iNat. Rejected: locations are too coarse and the effort bias can't be corrected (below).
+  - Ignore the site. Simplest, but it gives up the only large, non-iNat source of morel timing in the Midwest.
+  - Use the reports as training labels for the timing part of the model. Possible later, but then they can no longer serve as an independent check. Keep them held out for now.
+- **Rationale:**
+  - **Location is too coarse.** Pins are placed by zip code or town name, not GPS. A zip code is typically tens of km², far coarser than the 1 km uncertainty cutoff used for presences (D-011), so the soil, terrain and land-cover features would describe the wrong ground.
+  - **No way to correct effort bias.** Target-group background (D-002) needs records of other fungi made by the same kind of observer. The site only collects morels, so there is no matching background, and mixing its points in would bring back the "where people look" bias that D-002 removes.
+  - **Unverified.** Reports are self-submitted, photos are optional (up to two), and species and identity are not checked. False positives matter more for location than for timing: one wrong pin adds a bad habitat row, while a wrong early date is easy to spot as an outlier against its neighbours.
+  - **Timing is what it does well.** Every report has a date found, and the site runs a map per season, so it tracks the spring front moving north year by year. That is the signal the weather features are meant to predict.
+  - **Independence.** It comes from different people and a different platform than iNat, so agreement between the model's predicted onset and the reported onset is stronger evidence than a score on held-out iNat records alone.
+- **Known risks:**
+  - First-sighting dates also reflect when people start looking and posting, and reporting may rise with the site's traffic. Use a robust onset (e.g. the 10th percentile of report dates per area and year, with a minimum report count) rather than the single earliest report.
+  - Zip and town pins cluster on population centres. Compare at a coarse scale (e.g. by Level III ecoregion, or a grid of about 50 km) and by latitude band, not point by point.
+  - Terms of use are not yet confirmed. The site offers KML, GeoJSON and GeoRSS exports from its map, but export is not the same as permission to reuse. Check before any download, and ask the site owner if the terms are unclear. Keep the data out of the repo; store only derived onset dates, with attribution.
+  - Coverage before 2020 may be thin or in a different map format.
+- **Evidence:** From web search on 2026-12-20; the site itself is blocked by this environment's network settings, so these points still need checking on the page: submissions take zip code, city, state and date found, with optional county, conditions and up to two images; markers are placed by zip or town, not GPS; the season map offers KML, GeoJSON and GeoRSS export; a historical maps page lists past seasons. No terms of use page was found. Sources: https://www.thegreatmorel.com/morel-sightings/, https://www.thegreatmorel.com/2023-sightings-map/, https://www.thegreatmorel.com/historical-maps/

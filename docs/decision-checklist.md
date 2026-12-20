@@ -71,6 +71,9 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 ## Evaluation
 
 - [ ] **Metrics.** AUC is the default but is limited with presence-background data: background is not true absence, so AUC measures presence vs. background, not presence vs. absence. Consider alongside it the Boyce index, precision at top-k sites, and calibration.
+- [x] **Independent timing check.** Great Morel sightings reports validate predicted season onset only, not location (D-012).
+- [ ] **Great Morel terms and export.** Confirm the terms of use and the GeoJSON/KML export (fields, years covered) before any download. Needs www.thegreatmorel.com allowed in the environment's network settings.
+- [ ] **Onset definition for D-012.** Which percentile of report dates, minimum reports per area-year, and the comparison scale (ecoregion, ~50 km grid, or latitude band).
 - [ ] **Calibration.** Decide whether outputs are reported as relative scores or calibrated probabilities.
 - [ ] **Ground truth.** Optional field check of predicted hot spots.
 
