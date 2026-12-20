@@ -71,6 +71,7 @@ Open decisions and tasks. When a decision is made, tick it, add an entry to [dec
 ## Evaluation
 
 - [ ] **Metrics.** AUC is the default but is limited with presence-background data: background is not true absence, so AUC measures presence vs. background, not presence vs. absence. Consider alongside it the Boyce index, precision at top-k sites, and calibration.
+- [x] **Great Morel sightings.** Not used: the terms require written permission and locations are zip or town, not GPS (D-012).
 - [ ] **Calibration.** Decide whether outputs are reported as relative scores or calibrated probabilities.
 - [ ] **Ground truth.** Optional field check of predicted hot spots.
 
