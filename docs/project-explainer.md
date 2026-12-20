@@ -43,7 +43,7 @@ The idea started as a bootcamp project ("FungAI"): k-means clustering on the rel
 | Terrain | USGS 3DEP DEM | 3DEP downloads or The National Map services | Elevation, slope, aspect (and derived features **TBD**) |
 | Climate | PRISM, 800 m (D-007) | PRISM FTP / web service (Cloud Optimized GeoTIFFs) | Daily data for weather windows before each record date (cumulative rainfall, growing degree-days; D-009); 1991–2020 normals as habitat context |
 | Land cover | USGS Annual NLCD, 30 m, 1985–2025 (D-008) | USGS EROS / MRLC bulk download | Share of each land-cover class within a buffer, matched to the observation year |
-| Morel timing reports | The Great Morel sightings maps (D-012) | Map export (GeoJSON / KML); terms of use to confirm first | Independent check of predicted season onset. Not used as presences: pins are by zip or town, unverified, and have no matching background |
+| Morel timing reports | The Great Morel sightings maps (D-012) | Map export (GeoJSON / KML), **only with the owner's written consent**, which the site's terms require | Independent check of predicted season onset. Not used as presences: pins are by zip or town, unverified, and have no matching background |
 | Climate (fallback) | NOAA NCEI Climate Data Online station data | CDO API | Only if gridded data falls short |
 
 Versions, extents and resolutions of each source are **TBD**, and get recorded here once a region is chosen.
